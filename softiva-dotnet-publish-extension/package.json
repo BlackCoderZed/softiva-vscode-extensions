@@ -1,0 +1,72 @@
+{
+  "name": "softiva-dotnet-publish-extension",
+  "displayName": "Softiva .NET Publish",
+  "description": "Publish .NET projects to a folder with reusable publish profiles, runtime and deployment options, and a live CLI preview.",
+  "publisher": "softiva",
+  "version": "1.0.1",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dotnet",
+    "publish",
+    "C#",
+    "pubxml",
+    "deployment"
+  ],
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Publishing runs MSBuild and project-defined build targets."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "softivaDotnetPublish.open",
+        "title": "Publish Project...",
+        "category": "Softiva .NET",
+        "icon": "$(cloud-upload)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "softivaDotnetPublish.open",
+          "when": "explorerResourceIsFolder || resourceExtname =~ /\\.(cs|fs|vb)proj$/i",
+          "group": "navigation@7"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "softivaDotnetPublish.open",
+          "when": "resourceExtname =~ /\\.(cs|fs|vb)proj$/i",
+          "group": "navigation@7"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.js --bundle --external:vscode --platform=node --target=node18 --outfile=dist/extension.js",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "saxes": "6.0.0"
+  }
+}

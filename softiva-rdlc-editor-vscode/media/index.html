@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src @origin@ 'unsafe-inline'; script-src 'nonce-@nonce@'">
+<link rel="stylesheet" href="@css@">
+<title>RDLC Designer</title>
+</head>
+<body>
+<header>
+<button id="toolsToggle" title="Toggle report data and tools" aria-label="Toggle tools">☰</button>
+<strong>RDLC</strong>
+<button id="xml">XML</button>
+<select id="sections" hidden aria-label="Report section"></select>
+<div id="actions" hidden>
+<select id="zoom" aria-label="Zoom"><option>Fit width</option><option>50%</option><option>75%</option><option>100%</option><option>125%</option><option>150%</option><option>200%</option></select>
+<label><input type="checkbox" id="grid">Grid</label><label><input type="checkbox" id="snap">Snap</label>
+<button id="definition">Definition</button>
+<button id="inspect">Properties</button>
+<button class="primary" id="preview">▶ Preview</button>
+</div>
+</header>
+<main>
+<aside id="left" hidden>
+<h2>Toolbox</h2>
+<div id="tools"></div>
+<h2>Report data</h2>
+<button id="database">Database query…</button>
+<div class="pair"><button id="dataset">+ Dataset</button><button id="parameter">+ Parameter</button></div>
+<div id="data"></div>
+</aside>
+<section id="work">
+<div id="empty">Starting designer…</div>
+<div id="scroll" hidden tabindex="0" aria-label="Report design surface">
+<div id="sheet"><div id="scale"><img id="page" alt="Report design" draggable="false"><div id="bands"></div><div id="selection"></div></div></div>
+</div>
+<div id="groups" hidden></div>
+</section>
+<aside id="right" hidden></aside>
+</main>
+<footer><span id="status" role="status"></span><button id="restart" hidden>Restart designer</button></footer>
+<script nonce="@nonce@" src="@script@"></script>
+</body>
+</html>

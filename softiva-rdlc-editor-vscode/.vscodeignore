@@ -1,0 +1,10 @@
+.gitignore
+.gradle/**
+.kotlin/**
+build/**
+src/**
+test/**
+*.gradle.kts
+*.sh
+*.vsix
+node_modules/**

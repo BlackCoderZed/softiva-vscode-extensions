@@ -1,0 +1,6 @@
+.gradle/
+.kotlin/
+build/
+runtime/
+*.vsix
+node_modules/

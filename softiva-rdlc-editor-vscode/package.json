@@ -1,0 +1,41 @@
+{
+  "name": "softiva-rdlc-designer",
+  "publisher": "softiva",
+  "displayName": "Softiva RDLC Designer",
+  "description": "Design RDLC reports, bind data, edit groups and preview paginated results in VS Code on Linux.",
+  "version": "0.4.0",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Other", "Visualization"],
+  "keywords": ["rdlc", "reportviewer", "report designer", "reporting"],
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "softiva.rdlcDesigner",
+        "displayName": "RDLC Designer",
+        "selector": [{ "filenamePattern": "*.[rR][dD][lL][cC]" }],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      { "command": "softiva.rdlc.open", "title": "RDLC: Open Designer" },
+      { "command": "softiva.rdlc.new", "title": "RDLC: New Report" },
+      { "command": "softiva.rdlc.xml", "title": "RDLC: Open XML", "icon": "$(code)" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "softiva.rdlc.open", "when": "resourceExtname =~ /^\\.rdlc$/i", "group": "navigation@2" },
+        { "command": "softiva.rdlc.xml", "when": "resourceExtname =~ /^\\.rdlc$/i", "group": "navigation@3" }
+      ],
+      "editor/title": [
+        { "command": "softiva.rdlc.xml", "when": "activeCustomEditorId == softiva.rdlcDesigner", "group": "navigation" }
+      ]
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.js", "package": "bash build.sh" }
+}

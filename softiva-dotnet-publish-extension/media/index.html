@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{source}}; img-src {{source}}; script-src 'nonce-{{nonce}}';">
+<link rel="stylesheet" href="{{media}}/style.css">
+<title>Softiva .NET Publish</title>
+</head>
+<body>
+<svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="folderIcon" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 11h18"/></symbol>
+  <symbol id="uploadIcon" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+</svg>
+<main>
+<header>
+  <div class="mark"><img src="{{media}}/publish.svg" alt="" width="30" height="30"></div>
+  <h1>Softiva .NET Publish</h1>
+  <button class="icon" title="Refresh projects and profiles" aria-label="Refresh projects and profiles" id="refresh">
+  <svg viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-1 6M20 4v6h-6"/></svg></button>
+</header>
+<div class="row top">
+  <label>Project<select id="project" disabled></select></label>
+  <div><label for="profile">Publish profile</label><div class="inline">
+    <select id="profile" disabled><option>New profile</option></select>
+    <button id="save" disabled title="Save profile as .pubxml"><svg viewBox="0 0 24 24"><path d="M4 3h12l5 5v12H3V3h1M7 3v6h9V3M7 20v-7h10v7"/></svg>Save</button>
+  </div></div>
+</div>
+<p id="loading" role="status">Reading project settings…</p>
+<p id="notice" hidden></p>
+<div id="editor" hidden>
+<fieldset id="options">
+  <section>
+    <h2>Target settings</h2>
+    <div class="row targets">
+      <label>Configuration<select id="configuration"></select></label>
+      <label>Target framework<select id="framework"></select></label>
+      <label>Target runtime<select id="runtime"></select></label>
+    </div>
+    <label id="customRow" hidden>Custom runtime identifier<input id="custom" placeholder="e.g. linux-musl-arm64" spellcheck="false"></label>
+    <div class="caption" id="modeLabel">Deployment mode</div>
+    <div class="row modes" role="radiogroup" aria-labelledby="modeLabel">
+      <label class="choice"><input type="radio" name="mode" id="dependent" checked><span>Framework-dependent<small>Requires .NET on the target machine</small></span></label>
+      <label class="choice"><input type="radio" name="mode" id="self"><span>Self-contained<small>Includes the .NET runtime</small></span></label>
+    </div>
+    <label for="folder">Target folder</label>
+    <div class="inline">
+      <input type="text" id="folder" spellcheck="false" aria-describedby="relative">
+      <button id="browse"><svg><use href="#folderIcon"/></svg>Browse…</button>
+    </div>
+    <small id="relative">Relative paths start in the project directory. Existing files may be overwritten.</small>
+  </section>
+  <section>
+    <h2>File publish options</h2>
+    <div class="checks">
+      <label><input id="single" type="checkbox">Produce single file</label>
+      <label><input id="r2r" type="checkbox">Enable ReadyToRun</label>
+      <label><input id="trim" type="checkbox">Trim unused code</label>
+    </div>
+    <small id="hint"></small>
+    <details><summary>Build options</summary>
+      <div class="checks">
+        <label><input id="skipRestore" type="checkbox">Skip restore</label>
+        <label><input id="skipBuild" type="checkbox">Skip build</label>
+      </div>
+      <small>Skipping the build also skips restore. Use only with matching build artifacts.</small>
+    </details>
+  </section>
+</fieldset>
+<div class="preview">
+  <div class="inline"><span>Command preview</span><button id="copy" class="flat" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h1"/></svg><span>Copy</span></button></div>
+  <code id="command"></code>
+</div>
+</div>
+<div id="status" role="status" hidden></div>
+<footer>
+  <button id="log" class="flat" hidden>Show output</button>
+  <span class="spacer"></span>
+  <button id="reveal" hidden><svg><use href="#folderIcon"/></svg>Open folder</button>
+  <button id="cancel" hidden>Cancel publish</button>
+  <button class="primary" id="publish" disabled><svg><use href="#uploadIcon"/></svg>Publish</button>
+</footer>
+</main>
+<script nonce="{{nonce}}" src="{{media}}/app.js"></script>
+</body>
+</html>
