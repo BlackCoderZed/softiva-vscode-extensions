@@ -88,3 +88,6 @@ footer { margin-top:18px; flex-wrap:wrap; }
   .choice { padding:8px 12px; }
   .preview { padding:6px 12px 10px; }
 }
+
+.cleanup { margin-top:12px; }
+#cleanupHint { color:var(--vscode-editorWarning-foreground, var(--fg)); }

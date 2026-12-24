@@ -49,6 +49,10 @@
       <button id="browse"><svg><use href="#folderIcon"/></svg>Browse…</button>
     </div>
     <small id="relative">Relative paths start in the project directory. Existing files may be overwritten.</small>
+    <div class="checks cleanup">
+      <label><input id="deleteExisting" type="checkbox" aria-describedby="cleanupHint">Delete existing files</label>
+    </div>
+    <small id="cleanupHint" hidden>After confirmation, the extension permanently clears the target folder before publishing. Copying the command skips this step.</small>
   </section>
   <section>
     <h2>File publish options</h2>

@@ -55,7 +55,7 @@ async function inspectProject(file) {
     configuration: 'Release', framework: frameworks[0] || '', runtime: list(info.RuntimeIdentifier)[0] || '',
     self: truth(info.PublishSelfContained || info.SelfContained) || truth(info.PublishTrimmed),
     single: truth(info.PublishSingleFile), trim: truth(info.PublishTrimmed), r2r: truth(info.PublishReadyToRun),
-    folder: '', skipRestore: false, skipBuild: false
+    folder: '', deleteExisting: false, skipRestore: false, skipBuild: false
   };
   return { frameworks, runtimes, configurations: list('Release;Debug', info.Configurations), defaults, warning };
 }
@@ -77,6 +77,7 @@ function readProfile(xml, defaults) {
   for (const [key, prop] of Object.entries({ ...flags, self: 'SelfContained' })) {
     if (p[prop] !== undefined) settings[key] = truth(p[prop]);
   }
+  if (p.DeleteExistingFiles !== undefined) settings.deleteExisting = truth(p.DeleteExistingFiles);
   if (p.PublishSelfContained !== undefined) settings.self = truth(p.PublishSelfContained);
   return settings;
 }
@@ -111,6 +112,7 @@ function profileXml(s, legacy = false) {
     LastUsedBuildConfiguration: s.configuration, Configuration: s.configuration, LastUsedPlatform: 'Any CPU',
     ...(s.framework && { TargetFramework: s.framework }), RuntimeIdentifier: s.runtime,
     SelfContained: s.self, PublishSingleFile: s.single, PublishReadyToRun: s.r2r, PublishTrimmed: s.trim,
+    ...(s.deleteExisting && { DeleteExistingFiles: true }),
     PublishDir: s.folder, PublishUrl: s.folder };
   return ['<?xml version="1.0" encoding="utf-8"?>','<Project>', '  <!-- ' + generator + ' -->', '  <PropertyGroup>',
     ...Object.entries(props).map(([k,v]) => '    <' + k + '>' + xmlEscape(v) + '</' + k + '>'),
@@ -145,7 +147,7 @@ function plan(file, input, defaults = {}) {
     if (typeof input[key] !== 'string') throw new Error('Missing ' + key);
     s[key] = input[key].trim();
   }
-  for (const key of ['single', 'r2r', 'trim', 'self', 'skipRestore', 'skipBuild']) s[key] = input[key] === true;
+  for (const key of ['single', 'r2r', 'trim', 'self', 'deleteExisting', 'skipRestore', 'skipBuild']) s[key] = input[key] === true;
   if (!token.test(s.configuration)) throw new Error('Select a build configuration.');
   if (s.framework && !token.test(s.framework)) throw new Error('Enter a valid target framework.');
   if (s.runtime && !token.test(s.runtime)) throw new Error('Enter a runtime identifier, such as linux-x64.');

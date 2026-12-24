@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const send = (type, fields = {}) => vscode.postMessage({ type, ...fields });
 const runtimeChoices = ['win-x64','win-x86','win-arm64','linux-x64','linux-arm64','linux-arm',
   'linux-musl-x64','linux-musl-arm64','osx-x64','osx-arm64'];
-const flags = ['self','single','r2r','trim','skipBuild','skipRestore'];
+const flags = ['self','single','r2r','trim','deleteExisting','skipBuild','skipRestore'];
 let info, profiles = [], autoFolder, revision = 0, valid = false, busy = false, running = false;
 function choices(id, items, value, placeholder) {
   const select = $(id);
@@ -41,6 +41,7 @@ function preview() {
   status();
   $('reveal').hidden = true;
   $('customRow').hidden = $('runtime').value !== '*';
+  $('cleanupHint').hidden = !$('deleteExisting').checked;
   $('skipRestore').disabled = $('skipBuild').checked;
   const s = settings();
   if (autoFolder) $('folder').value = ['bin',s.configuration,s.framework,s.runtime,'publish'].filter(Boolean).join('/');
@@ -94,6 +95,10 @@ for (const type of ['browse', 'save', 'publish', 'copy']) {
 for (const type of ['reveal','log','cancel']) $(type).onclick = () => send(type);
 window.addEventListener('message', ({ data: m }) => {
   switch (m.type) {
+    case 'focus':
+      window.scrollTo(0, 0);
+      $('project').focus();
+      break;
     case 'loading':
       info = undefined;
       valid = false;

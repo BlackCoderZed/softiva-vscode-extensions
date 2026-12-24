@@ -3,7 +3,7 @@
   "displayName": "Softiva .NET Publish",
   "description": "Publish .NET projects to a folder with reusable publish profiles, runtime and deployment options, and a live CLI preview.",
   "publisher": "softiva",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "icon": "media/icon.png",
   "license": "MIT",
   "engines": {
@@ -39,13 +39,24 @@
         "title": "Publish Project...",
         "category": "Softiva .NET",
         "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "softivaDotnetPublish.native",
+        "title": "Publish Project (Native)...",
+        "category": "Softiva .NET",
+        "icon": "$(cloud-upload)"
       }
     ],
     "menus": {
       "explorer/context": [
         {
           "command": "softivaDotnetPublish.open",
-          "when": "explorerResourceIsFolder || resourceExtname =~ /\\.(cs|fs|vb)proj$/i",
+          "when": "explorerResourceIsFolder && resourcePath in softivaDotnetPublish.projectFolders",
+          "group": "navigation@7"
+        },
+        {
+          "command": "softivaDotnetPublish.open",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /\\.(cs|fs|vb)proj$/i",
           "group": "navigation@7"
         }
       ],
@@ -56,6 +67,16 @@
           "group": "navigation@7"
         }
       ]
+    },
+    "configuration": {
+      "title": "Softiva .NET Publish",
+      "properties": {
+        "softivaDotnetPublish.useNativeDialog": {
+          "type": "boolean",
+          "default": false,
+          "description": "Always open the native VS Code publish picker without creating a webview."
+        }
+      }
     }
   },
   "scripts": {
@@ -68,5 +89,8 @@
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2",
     "saxes": "6.0.0"
-  }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ]
 }
